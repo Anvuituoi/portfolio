@@ -49,9 +49,16 @@ export const journey: Milestone[] = [
       'Managed and developed relationships with 150+ travel agencies and strategic partners across Northern Vietnam; evaluated and worked with General Sales Agents across Taiwan, Korea, Singapore and China',
   },
   {
-    date: '06/2026 – Present',
+    date: '06/2026 – 12/2026',
     title: `Sales Policy & Market Management Specialist, Headquarters (HDQ), ${employer}`,
     place: 'Hanoi',
     detail: 'Sales processes, channel policies and playbooks; Revenue, Pax and Yield analysis; KPI dashboards for management',
+  },
+  {
+    date: '12/2026 – Present',
+    title: `Sales Manager, Malaysia & India Markets, ${employer}`,
+    place: 'Hanoi',
+    detail:
+      'Revenue plans for the Malaysia and India markets; expanding sales channels through GSAs, agents and partners; relationships with airlines, travel companies and OTAs; market and competitor analysis to propose fares and sales programmes; trade promotion (roadshows, FAM trips, trade fairs)',
   },
 ];
