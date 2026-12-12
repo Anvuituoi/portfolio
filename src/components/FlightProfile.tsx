@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { m, useMotionValue, useSpring, useTransform, animate } from 'motion/react';
-import { flightProfile } from '../content/profile';
+import { flightProfile, skillGroups, greetings } from '../content/profile';
 import { site } from '../content/site';
 import { T } from './Mark';
 import { useModes } from '../flight/modes';
@@ -59,7 +59,7 @@ export function FlightProfile() {
 
   return (
     <section id="boarding" className="boarding content section-pad" data-chapters="2" aria-labelledby="boarding-title">
-      <p className="chapter-tag">03 · Boarding · FL000</p>
+      <p className="chapter-tag">02 · Boarding · FL000</p>
       <h2 id="boarding-title" className="section-h display">
         Flight Profile
       </h2>
@@ -123,6 +123,38 @@ export function FlightProfile() {
           <span className="mono bp-drag">{motion ? 'Drag to tear →' : ''}</span>
         </m.div>
       </m.div>
+
+      <div className="bp-skills">
+        <p className="bp-skills-h mono">Skills &amp; Languages</p>
+        <div className="bp-skills-grid">
+          {skillGroups
+            .filter((g) => g.id !== 'braille')
+            .map((g) => (
+              <section key={g.id} className="bp-skill" aria-labelledby={`bp-skill-${g.id}`}>
+                <h3 id={`bp-skill-${g.id}`} className="bp-k">
+                  <T v={g.label} />
+                </h3>
+                <ul>
+                  {g.items.map((it) => {
+                    const hi = g.id === 'languages' ? greetings.find((x) => x.label === it.text) : undefined;
+                    return (
+                      <li key={it.text}>
+                        {it.text}
+                        {it.detail && <span className="skill-detail"> — {it.detail}</span>}
+                        {hi && (
+                          <span className="skill-greet" lang={hi.lang}>
+                            {' '}
+                            · {hi.text}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+        </div>
+      </div>
 
       <div className="bp-actions">
         <button type="button" className="btn" onClick={tear} disabled={torn}>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { chapters, flightLevel } from '../flight/plan';
+import { navChapters, navIndexOf, flightLevel } from '../flight/plan';
 import { flight, onFlight } from '../flight/store';
 import { flyTo } from '../flight/scroll';
 
@@ -16,9 +16,10 @@ export function Altimeter() {
   useEffect(
     () =>
       onFlight(() => {
-        const c = Math.min(chapters.length - 1, Math.floor(flight.t));
+        const raw = Math.min(7, Math.floor(flight.t));
+        const c = navIndexOf(raw);
         setCurrent((p) => (p === c ? p : c));
-        const text = c === 7 && flight.t > 7.85 ? 'HORIZON' : fl(flightLevel(flight.t));
+        const text = raw === 7 && flight.t > 7.85 ? 'HORIZON' : fl(flightLevel(flight.t));
         if (flRef.current && flRef.current.textContent !== text) flRef.current.textContent = text;
         if (flRef2.current && flRef2.current.textContent !== text) flRef2.current.textContent = text;
         if (pointer.current) pointer.current.style.top = `${(1 - flightLevel(flight.t) / 410) * 100}%`;
@@ -41,7 +42,7 @@ export function Altimeter() {
 
   const list = (
     <ol>
-      {chapters.map((c, i) => (
+      {navChapters.map((c, i) => (
         <li key={c.id}>
           <a href={`#${c.id}`} onClick={go(c.id)} aria-current={i === current ? 'step' : undefined} data-cursor="link">
             <span className="alt-name">{c.phase}</span>
@@ -60,7 +61,7 @@ export function Altimeter() {
           <span className="alt-fl" ref={flRef}>
             FL000
           </span>
-          <span className="alt-label">{chapters[current].phase}</span>
+          <span className="alt-label">{navChapters[current].phase}</span>
         </div>
         <div className="alt-row">
           <div className="alt-nav">{list}</div>
@@ -83,7 +84,7 @@ export function Altimeter() {
             FL000
           </span>
           <span>
-            {chapters[current].num} · {chapters[current].phase}
+            {navChapters[current].num} · {navChapters[current].phase}
           </span>
           <span className="sr-only">, open chapter list</span>
         </button>

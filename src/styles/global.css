@@ -646,7 +646,7 @@ html.motion-off *::after {
   position: relative;
   display: grid;
   grid-template: 1fr / 1fr;
-  height: 400vh;
+  height: 240vh;
 }
 .gl-anchor {
   position: absolute;
@@ -2174,4 +2174,41 @@ html[data-mode='still'] .contact {
     -webkit-mask-image: none;
     mask-image: none;
   }
+}
+
+/* ---- skills & languages, moved from the lounge into the boarding chapter ---- */
+.bp-skills {
+  margin-top: clamp(28px, 5vh, 48px);
+  padding: 20px 22px 22px;
+  border-top: 1px solid rgba(58, 15, 52, 0.28);
+  background: rgba(244, 240, 233, 0.86);
+  backdrop-filter: blur(6px);
+}
+.bp-skills-h {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.bp-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 36px;
+}
+.bp-skill h3 {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(58, 15, 52, 0.18);
+}
+.bp-skill ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.bp-skill li { padding: 3px 0; }
+@media (max-width: 900px) {
+  .bp-skills-grid { grid-template-columns: 1fr; }
 }

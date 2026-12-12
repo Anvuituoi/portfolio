@@ -8,7 +8,7 @@ export function ContactSection() {
   const optional: LinkKey[] = ['linkedin', 'github'];
   return (
     <section id="contact" className="contact content section-pad" data-chapters="7" data-enter="early" aria-labelledby="contact-title">
-      <p className="chapter-tag">08 · Next Destination · Horizon</p>
+      <p className="chapter-tag">07 · Next Destination · Horizon</p>
       <h2 id="contact-title" className="contact-h display">
         {contact.headline}
       </h2>

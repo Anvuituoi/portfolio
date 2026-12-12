@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { contact, flightProfile, greetings, hero, lounge, skillGroups } from '../content/profile';
+import { contact, flightProfile, greetings, hero, skillGroups } from '../content/profile';
 import { journey } from '../content/journey';
 import { projects } from '../content/projects';
 import { achievements, press, topics } from '../content/achievements';
@@ -40,11 +40,25 @@ export function FlightManifest() {
         <T v={site.person} /> — {hero.dimensions.join(' | ')}
       </p>
 
-      <h2>02 Lounge: Skills &amp; Languages</h2>
-      <p>
-        {lounge.headline} {lounge.supporting}
-      </p>
-      {skillGroups.map((g) => (
+      <h2>02 Boarding: Flight Profile</h2>
+      <ul>
+        <li>
+          Name: <span lang="vi">{site.person.value}</span> ({site.englishName})
+        </li>
+        <li>Professional focus: {flightProfile.focus}</li>
+        <li>
+          Education: {flightProfile.education.degree}, {flightProfile.education.school}. Major: {flightProfile.education.major};
+          Minor: {flightProfile.education.minor}
+        </li>
+        <li>
+          Personal statement: <T v={flightProfile.statement} />
+        </li>
+        <li>Key professional interests: {flightProfile.interests.join(', ')}</li>
+      </ul>
+      <h3>Skills &amp; Languages</h3>
+      {skillGroups
+        .filter((g) => g.id !== 'braille')
+        .map((g) => (
         <section key={g.id}>
           <h3>
             <T v={g.label} />
@@ -60,7 +74,7 @@ export function FlightManifest() {
         </section>
       ))}
       <p>
-        Greetings on the lounge display:{' '}
+        Greetings:{' '}
         {greetings.map((g, i) => (
           <span key={g.lang}>
             {i > 0 && ', '}
@@ -70,23 +84,7 @@ export function FlightManifest() {
         .
       </p>
 
-      <h2>03 Boarding: Flight Profile</h2>
-      <ul>
-        <li>
-          Name: <span lang="vi">{site.person.value}</span> ({site.englishName})
-        </li>
-        <li>Professional focus: {flightProfile.focus}</li>
-        <li>
-          Education: {flightProfile.education.degree}, {flightProfile.education.school}. Major: {flightProfile.education.major};
-          Minor: {flightProfile.education.minor}
-        </li>
-        <li>
-          Personal statement: <T v={flightProfile.statement} />
-        </li>
-        <li>Key professional interests: {flightProfile.interests.join(', ')}</li>
-      </ul>
-
-      <h2>04 Takeoff: My Journey</h2>
+      <h2>03 Takeoff: My Journey</h2>
       <ol>
         {journey.map((m, i) => (
           <li key={i}>
@@ -105,7 +103,7 @@ export function FlightManifest() {
         ))}
       </ol>
 
-      <h2>05 Climb: Selected Projects</h2>
+      <h2>04 Climb: Selected Projects</h2>
       {projects.map((p) => (
         <section key={p.slug}>
           <h3>
@@ -136,7 +134,7 @@ export function FlightManifest() {
         </section>
       ))}
 
-      <h2>06 Cruise: Achievements &amp; Milestones</h2>
+      <h2>05 Cruise: Achievements &amp; Milestones</h2>
       <ul>
         {achievements.map((a) => (
           <li key={a.title}>
@@ -159,7 +157,7 @@ export function FlightManifest() {
         ))}
       </ul>
 
-      <h2>07 Descent: Thinking &amp; Interests</h2>
+      <h2>06 Descent: Thinking &amp; Interests</h2>
       <ul>
         {topics.map((t) => (
           <li key={t.title}>{t.title}</li>

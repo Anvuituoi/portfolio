@@ -9,7 +9,7 @@ import { Navbar } from './components/Navbar';
 import { Altimeter } from './components/Altimeter';
 import { CustomCursor } from './components/CustomCursor';
 import { LoadingScreen } from './components/LoadingScreen';
-import { GateLounge } from './components/GateLounge';
+import { Gate } from './components/Gate';
 import { FlightProfile } from './components/FlightProfile';
 import { JourneyTimeline } from './components/JourneyTimeline';
 import { ProjectWaypoints } from './components/ProjectWaypoints';
@@ -147,7 +147,7 @@ function Flight() {
           <Navbar onToggleMotion={toggleMotion} />
           <Altimeter />
           <main id="main" tabIndex={-1}>
-            <GateLounge />
+            <Gate />
             {rest && (
               <>
                 <FlightProfile />

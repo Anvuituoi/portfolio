@@ -37,7 +37,7 @@ export function ThinkingSection() {
           <div className="cabin-shade" />
         </div>
         <div className="descent-text section-pad">
-          <p className="chapter-tag">07 · Descent · FL410 → FL100</p>
+          <p className="chapter-tag">06 · Descent · FL410 → FL100</p>
           <h2 id="descent-title" className="descent-h mono">
             Thinking &amp; Interests
           </h2>

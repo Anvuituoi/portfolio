@@ -24,7 +24,7 @@ export function ProjectWaypoints() {
   return (
     <section id="climb" className="climb content" data-chapters="4" aria-labelledby="climb-title">
       <div className="climb-intro section-pad">
-        <p className="chapter-tag">05 · Climb · FL100 → FL350</p>
+        <p className="chapter-tag">04 · Climb · FL100 → FL350</p>
         <h2 id="climb-title" className="climb-h display">
           Selected Projects
         </h2>

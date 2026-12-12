@@ -8,20 +8,27 @@ export interface Chapter {
   num: string;
   phase: string;
   title: string;
+  /** Transition only: scroll maps through it, but it has no content and is not listed in navigation. */
+  hidden?: boolean;
   /** Flight level shown on the altimeter at the start of the chapter. */
   fl: number;
 }
 
 export const chapters: Chapter[] = [
   { id: 'gate', num: '01', phase: 'Gate', title: 'Beyond the ordinary', fl: 0 },
-  { id: 'lounge', num: '02', phase: 'Lounge', title: 'Skills & Languages', fl: 0 },
-  { id: 'boarding', num: '03', phase: 'Boarding', title: 'Flight Profile', fl: 0 },
-  { id: 'takeoff', num: '04', phase: 'Takeoff', title: 'My Journey', fl: 0 },
-  { id: 'climb', num: '05', phase: 'Climb', title: 'Selected Projects', fl: 100 },
-  { id: 'cruise', num: '06', phase: 'Cruise', title: 'Achievements', fl: 350 },
-  { id: 'descent', num: '07', phase: 'Descent', title: 'Thinking & Interests', fl: 410 },
-  { id: 'contact', num: '08', phase: 'Next Destination', title: 'Contact', fl: 100 },
+  { id: 'lounge', num: '', phase: 'Pull-back', title: 'Gate to boarding', hidden: true, fl: 0 },
+  { id: 'boarding', num: '02', phase: 'Boarding', title: 'Flight Profile', fl: 0 },
+  { id: 'takeoff', num: '03', phase: 'Takeoff', title: 'My Journey', fl: 0 },
+  { id: 'climb', num: '04', phase: 'Climb', title: 'Selected Projects', fl: 100 },
+  { id: 'cruise', num: '05', phase: 'Cruise', title: 'Achievements', fl: 350 },
+  { id: 'descent', num: '06', phase: 'Descent', title: 'Thinking & Interests', fl: 410 },
+  { id: 'contact', num: '07', phase: 'Next Destination', title: 'Contact', fl: 100 },
 ];
+
+/** Chapters shown in navigation (the pull-back transition is not one). */
+export const navChapters = chapters.filter((c) => !c.hidden);
+/** Navigation index for a raw chapter index: the pull-back counts as part of the gate. */
+export const navIndexOf = (raw: number) => (raw <= 1 ? 0 : raw - 1);
 
 /** Altimeter flight level by t. Piecewise linear through these points. */
 const flKeys: [number, number][] = [

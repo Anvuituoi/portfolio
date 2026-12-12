@@ -46,7 +46,7 @@ export const press: { outlet: string; headline: string; lang?: string; href: str
 export const topics: { title: string; seeAlso?: { label: string; href: string }[] }[] = [
   { title: 'The future of commercial aviation', seeAlso: [{ label: 'Waypoint 1', href: '#case/aviation-commercial-operations' }] },
   { title: 'Aviation business models' },
-  { title: 'Data-driven decision-making', seeAlso: [{ label: 'Analytics & Systems', href: '#lounge' }] },
+  { title: 'Data-driven decision-making', seeAlso: [{ label: 'Analytics & Systems', href: '#boarding' }] },
   { title: 'Digital transformation', seeAlso: [{ label: 'Policy Pitch Adventure', href: '#cruise' }] },
   {
     title: 'Vietnamese culture and digital humanities',

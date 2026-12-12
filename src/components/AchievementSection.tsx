@@ -42,7 +42,7 @@ export function AchievementSection() {
   return (
     <section id="cruise" className="cruise content section-pad on-dark" data-chapters="5" aria-labelledby="cruise-title">
       <div className="cruise-head">
-        <p className="chapter-tag">06 · Cruise · FL350 → FL410</p>
+        <p className="chapter-tag">05 · Cruise · FL350 → FL410</p>
         <h2 id="cruise-title" className="section-h display">
           Achievements &amp; Milestones
         </h2>

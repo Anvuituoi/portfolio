@@ -46,7 +46,7 @@ export function JourneyTimeline() {
     >
       <div className="takeoff-stage section-pad">
         <div className="takeoff-col">
-          <p className="chapter-tag">04 · Takeoff · FL000 → FL100</p>
+          <p className="chapter-tag">03 · Takeoff · FL000 → FL100</p>
           <h2 id="takeoff-title" className="section-h display">
             My Journey
           </h2>
