@@ -4,7 +4,6 @@ import { site } from '../content/site';
 import { T } from './Mark';
 import { useModes } from '../flight/modes';
 import { ScrollTrigger } from '../flight/scroll';
-import { flight } from '../flight/store';
 import { range, smooth } from '../flight/plan';
 
 /* ------------------------------ Hero (Chapter 01) ------------------------------ */
@@ -46,50 +45,6 @@ function HeroCopy() {
         </span>
       </p>
     </div>
-  );
-}
-
-/** Technical-drawing callouts projected from the live aircraft. Decorative. */
-function DrawingLabels() {
-  const ref = useRef<SVGSVGElement>(null);
-  useEffect(() => {
-    let raf = 0;
-    const loop = () => {
-      const svg = ref.current;
-      if (svg) {
-        const a = flight.anchors;
-        const vis = 1 - range(flight.ts, 0.25, 0.7);
-        svg.style.opacity = String(flight.sceneReady ? vis : 0);
-        (['nose', 'fin', 'wing'] as const).forEach((k) => {
-          const p = a[k];
-          const g = svg.querySelector<SVGGElement>(`[data-k="${k}"]`);
-          if (p && g) g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
-        });
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-  const label = (k: string, dx: number, dy: number, a: string, b: string) => (
-    <g data-k={k}>
-      <circle r="3" fill="none" stroke="#3A0F34" />
-      <line x1="0" y1="0" x2={dx} y2={dy} stroke="#3A0F34" strokeWidth="0.75" />
-      <line x1={dx} y1={dy} x2={dx + (dx > 0 ? 70 : -70)} y2={dy} stroke="#3A0F34" strokeWidth="0.75" />
-      <text x={dx + (dx > 0 ? 0 : -70)} y={dy - 8} className="draw-label">
-        {a}
-      </text>
-      <text x={dx + (dx > 0 ? 0 : -70)} y={dy + 14} className="draw-label draw-label-soft">
-        {b}
-      </text>
-    </g>
-  );
-  return (
-    <svg ref={ref} className="draw-labels" aria-hidden="true" style={{ opacity: 0 }}>
-      {label('nose', -40, 96, 'STA 0.0', 'NOSE')}
-      {label('fin', -70, -120, 'FIN', 'H 9.4 M')}
-      {label('wing', -40, 60, 'WINGLET', 'SPAN 36 M')}
-    </svg>
   );
 }
 
@@ -142,7 +97,6 @@ function LiveGate() {
           </div>
           <HeroCopy />
         </div>
-        <DrawingLabels />
       </div>
     </div>
   );
